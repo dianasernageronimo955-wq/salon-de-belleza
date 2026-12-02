@@ -66,6 +66,7 @@ section{padding:45px 5%}
   <a href="#mibelleza">Mi belleza</a>
   <a href="#recompensas">Premios</a>
   <a href="#asistente">Asistente</a>
+  <a href="admin.html">Panel</a>
  </nav>
 </header>
 
@@ -268,20 +269,78 @@ section{padding:45px 5%}
 
 <a class="whatsapp" href="https://wa.me/51999999999" target="_blank">WhatsApp</a>
 
+<script src="db.js"></script>
 <script>
 
-// ALMACENAMIENTO DE DEMOSTRACIÓN
-const obtener = (clave, defecto) => {
- try {
-  return JSON.parse(localStorage.getItem(clave)) ?? defecto;
- } catch {
-  return defecto;
- }
-};
+// BASE DE DATOS LOCAL (compartida con admin.html)
+const db = window.BellaDB;
 
-const guardar = (clave, valor) => {
- localStorage.setItem(clave, JSON.stringify(valor));
-};
+function ahoraISO(){
+ const d=new Date();
+ d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+ return d.toISOString().slice(0,16);
+}
+
+function buscarClientePorCelular(celular){
+ return db.all("clientes").find(c=>String(c.celular)===String(celular)) || null;
+}
+
+function asegurarCliente(nombre, celular){
+ let cliente=buscarClientePorCelular(celular);
+
+ if(cliente){
+  if(nombre && cliente.nombre!==nombre){
+   db.update("clientes",cliente.id,{nombre});
+  }
+  return cliente;
+ }
+
+ const partes=nombre.split(/\s+/);
+ return db.insert("clientes",{
+  nombre:partes.shift()||nombre,
+  apellido:partes.join(" "),
+  celular,
+  creado_en:ahoraISO()
+ });
+}
+
+function obtenerPuntos(clienteId){
+ return db.all("puntos_clientes").find(p=>String(p.cliente_id)===String(clienteId)) || null;
+}
+
+function nivelPorSaldo(saldo){
+ return saldo>=100?"Oro":saldo>=50?"Plata":"Bronce";
+}
+
+function sumarPuntos(clienteId, cantidad, motivo, citaId){
+ let registro=obtenerPuntos(clienteId);
+
+ if(!registro){
+  registro=db.insert("puntos_clientes",{
+   cliente_id:clienteId,
+   saldo:0,
+   nivel:"Bronce",
+   actualizado_en:ahoraISO()
+  });
+ }
+
+ const saldo=(Number(registro.saldo)||0)+cantidad;
+ db.update("puntos_clientes",registro.id,{
+  saldo,
+  nivel:nivelPorSaldo(saldo),
+  actualizado_en:ahoraISO()
+ });
+ db.insert("movimientos_puntos",{
+  cliente_id:clienteId,
+  puntos:cantidad,
+  tipo:"Ganado",
+  motivo,
+  cita_id:citaId||null,
+  fecha:ahoraISO()
+ });
+
+ return saldo;
+}
 
 // FOTO DEL PROBADOR
 document.getElementById("foto").addEventListener("change",function(){
@@ -334,7 +393,7 @@ const hoy=new Date();
 fecha.min=new Date(hoy.getTime()-hoy.getTimezoneOffset()*60000)
  .toISOString().split("T")[0];
 
-// RESERVAS LOCALES
+// RESERVAS -> TABLA CITAS
 document.getElementById("formReserva").addEventListener("submit",function(e){
  e.preventDefault();
 
@@ -355,31 +414,30 @@ document.getElementById("formReserva").addEventListener("submit",function(e){
   return;
  }
 
- const reservas=obtener("bella_reservas",[]);
-
- const ocupada=reservas.some(r=>
-  r.fecha===dia && r.hora===hora && r.estado!=="Cancelada"
+ const ocupada=db.all("citas").some(c=>
+  c.fecha===dia && c.hora===hora && c.estado!=="Cancelada"
  );
 
  if(ocupada){
-  alert("Este horario ya está ocupado en este navegador. Selecciona otro.");
+  alert("Este horario ya está ocupado. Selecciona otro.");
   return;
  }
 
- const reserva={
-  id:Date.now(),
-  nombre,celular,servicio,
-  fecha:dia,hora,observacion,
-  estado:"Pendiente"
- };
+ const cliente=asegurarCliente(nombre,celular);
+ const servicioRow=db.all("servicios").find(s=>s.nombre===servicio) || null;
 
- reservas.push(reserva);
- guardar("bella_reservas",reservas);
+ const cita=db.insert("citas",{
+  cliente_id:cliente.id,
+  trabajador_id:null,
+  servicio_id:servicioRow?servicioRow.id:null,
+  fecha:dia,
+  hora,
+  estado:"Pendiente",
+  observaciones:observacion,
+  creado_en:ahoraISO()
+ });
 
- // PUNTOS DE DEMOSTRACIÓN
- const puntos=obtener("bella_puntos",{});
- puntos[celular]=(puntos[celular]||0)+10;
- guardar("bella_puntos",puntos);
+ const saldo=sumarPuntos(cliente.id,10,"Reserva de "+servicio,cita.id);
 
  actualizarPremios(celular);
 
@@ -392,7 +450,7 @@ document.getElementById("formReserva").addEventListener("submit",function(e){
   <p>Fecha: ${escapar(dia)}</p>
   <p>Hora: ${escapar(hora)}</p>
   <p>Estado: Pendiente</p>
-  <p>Has acumulado 10 puntos de demostración.</p>
+  <p>Has acumulado 10 puntos. Tu saldo actual es ${saldo}.</p>
  `;
 
 });
@@ -404,7 +462,7 @@ function escapar(texto){
  return div.innerHTML;
 }
 
-// HISTORIAL
+// HISTORIAL (TABLAS CLIENTES + CITAS + PUNTOS)
 function buscarHistorial(){
  const celular=document.getElementById("buscarCelular").value.trim();
  const historial=document.getElementById("historial");
@@ -414,36 +472,52 @@ function buscarHistorial(){
   return;
  }
 
- const reservas=obtener("bella_reservas",[])
- .filter(r=>r.celular===celular);
+ const cliente=buscarClientePorCelular(celular);
 
- const puntos=obtener("bella_puntos",{});
-
- if(reservas.length===0){
+ if(!cliente){
   historial.textContent="No se encontraron citas registradas.";
+  actualizarPremios(celular);
+  return;
+ }
+
+ const citas=db.all("citas")
+  .filter(c=>String(c.cliente_id)===String(cliente.id))
+  .sort((a,b)=>(b.fecha+b.hora).localeCompare(a.fecha+a.hora));
+
+ const puntos=obtenerPuntos(cliente.id);
+ const saldo=puntos?(Number(puntos.saldo)||0):0;
+
+ if(citas.length===0){
+  historial.textContent="No se encontraron citas registradas.";
+  actualizarPremios(celular);
   return;
  }
 
  historial.innerHTML=`
   <h3>Historial de citas</h3>
-  <p>Reservas registradas: ${reservas.length}</p>
-  <p>Puntos acumulados: ${puntos[celular]||0}</p>
-  ${reservas.map(r=>`
+  <p>Reservas registradas: ${citas.length}</p>
+  <p>Puntos acumulados: ${saldo} (${nivelPorSaldo(saldo)})</p>
+  ${citas.map(c=>{
+   const servicio=db.find("servicios",c.servicio_id);
+   const trabajador=db.find("trabajadores",c.trabajador_id);
+   return `
    <div class="card" style="margin-top:10px">
-    <b>${escapar(r.servicio)}</b>
-    <p>Fecha: ${escapar(r.fecha)}</p>
-    <p>Hora: ${escapar(r.hora)}</p>
-    <p>Estado: ${escapar(r.estado)}</p>
-   </div>
-  `).join("")}
+    <b>${escapar(servicio?servicio.nombre:"Servicio")}</b>
+    <p>Fecha: ${escapar(c.fecha)}</p>
+    <p>Hora: ${escapar(c.hora)}</p>
+    <p>Estado: ${escapar(c.estado)}</p>
+    ${trabajador?`<p>Atendida por: ${escapar(trabajador.nombre+" "+trabajador.apellido)}</p>`:""}
+   </div>`;
+  }).join("")}
  `;
  actualizarPremios(celular);
 }
 
 // RECOMPENSAS
 function actualizarPremios(celular){
- const puntos=obtener("bella_puntos",{});
- const total=puntos[celular]||0;
+ const cliente=celular?buscarClientePorCelular(celular):null;
+ const registro=cliente?obtenerPuntos(cliente.id):null;
+ const total=registro?(Number(registro.saldo)||0):0;
 
  let nivel="Bronce",beneficio="5%";
 
@@ -502,6 +576,7 @@ function enviarMensaje(){
 }
 
 // CARGAR PUNTOS DE DEMOSTRACIÓN
+actualizarPremios("");
 </script>
 
 </body>
