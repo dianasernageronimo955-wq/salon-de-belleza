@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BELLA STUDIO | Salón de Belleza</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #fffaf8;
+    color: #493a3a;
+}
+
+header {
+    background: #fff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px #00000012;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #bd7187;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493a3a;
+    margin-left: 22px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #bd7187;
+}
+
+.hero {
+    min-height: 550px;
+    background:
+    linear-gradient(#0005, #0005),
+    url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #bd7187;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #99556b;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.titulo {
+    text-align: center;
+    font-size: 34px;
+    color: #bd7187;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #777;
+}
+
+.servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px #00000012;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #bd7187;
+    margin-bottom: 10px;
+}
+
+.precio {
+    font-weight: bold;
+    color: #a45d73;
+    margin-top: 12px;
+}
+
+.nosotros {
+    background: #f9e9ed;
+    text-align: center;
+}
+
+.nosotros p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.reservas {
+    background: #f9e9ed;
+}
+
+.formulario {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #e4c9d1;
+    border-radius: 8px;
+    outline-color: #bd7187;
+}
+
+.formulario button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+footer {
+    background: #493a3a;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #25d366;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 200;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌸 BELLA STUDIO</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#reservas">Reservas</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>Tu belleza, nuestra pasión</h1>
+        <p>
+            En BELLA STUDIO cuidamos cada detalle para
+            resaltar tu belleza. Disfruta de nuestros
+            servicios profesionales.
+        </p>
+        <a href="#reservas" class="btn">Reservar una cita</a>
+    </div>
+</section>
+
+<section class="nosotros" id="nosotros">
+    <h2 class="titulo">Sobre Nosotros</h2>
+    <p>
+        Somos BELLA STUDIO, un salón de belleza dedicado
+        al cuidado personal y la belleza. Ofrecemos
+        servicios profesionales en peluquería, manicure,
+        pedicure, maquillaje y tratamientos capilares.
+        Nuestro objetivo es brindarte una experiencia
+        especial en cada visita.
+    </p>
+</section>
+
+<section id="servicios">
+    <h2 class="titulo">Nuestros Servicios</h2>
+    <p class="subtitulo">Descubre todos nuestros tratamientos de belleza</p>
+
+    <div class="servicios">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80">
+            <div class="card-info">
+                <h3>Corte de cabello</h3>
+                <p>Cortes modernos y personalizados.</p>
+                <p class="precio">Desde S/ 25.00</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80">
+            <div class="card-info">
+                <h3>Tinte y coloración</h3>
+                <p>Renueva tu estilo con nuevos colores.</p>
+                <p class="precio">Desde S/ 80.00</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80">
+            <div class="card-info">
+                <h3>Manicure</h3>
+                <p>Diseños y cuidado de uñas.</p>
+                <p class="precio">Desde S/ 30.00</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80">
+            <div class="card-info">
+                <h3>Maquillaje</h3>
+                <p>Maquillaje para ocasiones especiales.</p>
+                <p class="precio">Desde S/ 60.00</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="galeria">
+    <h2 class="titulo">Nuestra Galería</h2>
+    <p class="subtitulo">Conoce nuestros trabajos</p>
+
+    <div class="galeria">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80">
+    </div>
+</section>
+
+<section class="reservas" id="reservas">
+    <h2 class="titulo">Reserva tu Cita</h2>
+    <p class="subtitulo">Agenda tu próxima visita a BELLA STUDIO</p>
+
+    <form class="formulario" id="formReserva">
+
+        <input type="text" id="nombre"
+        placeholder="Nombre completo" required>
+
+        <input type="tel" id="telefono"
+        placeholder="Número de celular" required>
+
+        <select id="servicio" required>
+            <option value="">Selecciona un servicio</option>
+            <option>Corte de cabello</option>
+            <option>Tinte y coloración</option>
+            <option>Manicure</option>
+            <option>Pedicure</option>
+            <option>Maquillaje</option>
+        </select>
+
+        <input type="date" id="fecha" required>
+
+        <select id="hora" required>
+            <option value="">Selecciona una hora</option>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+            <option>04:00 PM</option>
+            <option>05:00 PM</option>
+        </select>
+
+        <textarea id="mensaje"
+        placeholder="Mensaje adicional (opcional)"
+        rows="4"></textarea>
+
+        <button type="submit" class="btn">
+            Reservar por WhatsApp
+        </button>
+
+    </form>
+</section>
+
+<section id="contacto">
+    <h2 class="titulo">Contáctanos</h2>
+    <p class="subtitulo">
+        Estamos aquí para atenderte.
+    </p>
+
+    <div style="text-align:center;line-height:2">
+        <p>📍 Huánuco, Perú</p>
+        <p>📱 Atención mediante WhatsApp</p>
+        <p>🌸 BELLA STUDIO - Salón de Belleza</p>
+    </div>
+</section>
+
+<footer>
+    <h3>BELLA STUDIO 🌸</h3>
+    <p>Tu belleza, nuestra pasión.</p>
+    <p>© 2026 BELLA STUDIO - Todos los derechos reservados.</p>
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/51999999999"
+target="_blank">
+    WhatsApp
+</a>
+
+<script>
+// Configurar fecha mínima: hoy
+const fechaInput = document.getElementById("fecha");
+const hoy = new Date();
+const fechaLocal = new Date(
+    hoy.getTime() - hoy.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+fechaInput.min = fechaLocal;
+
+// Formulario de reservas
+document.getElementById("formReserva")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const servicio = document.getElementById("servicio").value;
+    const fecha = fechaInput.value;
+    const hora = document.getElementById("hora").value;
+    const mensaje = document.getElementById("mensaje").value.trim();
+
+    if (!nombre || !telefono || !servicio || !fecha || !hora) {
+        alert("Completa todos los campos obligatorios.");
+        return;
+    }
+
+    if (!/^[0-9]{9}$/.test(telefono)) {
+        alert("Ingresa un celular válido de 9 dígitos.");
+        return;
+    }
+
+    const numeroWhatsApp = "51999999999";
+
+    const texto =
+        "Hola, deseo reservar una cita en BELLA STUDIO.%0A%0A" +
+        "Nombre: " + encodeURIComponent(nombre) + "%0A" +
+        "Celular: " + encodeURIComponent(telefono) + "%0A" +
+        "Servicio: " + encodeURIComponent(servicio) + "%0A" +
+        "Fecha: " + encodeURIComponent(fecha) + "%0A" +
+        "Hora: " + encodeURIComponent(hora) + "%0A" +
+        "Mensaje: " + encodeURIComponent(mensaje);
+
+    window.open(
+        "https://wa.me/" + numeroWhatsApp + "?text=" + texto,
+        "_blank"
+    );
+});
+</script>
+
+</body>
+</html>
