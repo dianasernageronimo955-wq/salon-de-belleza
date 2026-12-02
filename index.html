@@ -4,248 +4,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BELLA STUDIO | Salón de Belleza</title>
+<title>BELLA STUDIO | Belleza Inteligente</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-body {
-    background: #fffaf8;
-    color: #493a3a;
-}
-
-header {
-    background: #fff;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 12px #00000012;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #bd7187;
-}
-
-nav a {
-    text-decoration: none;
-    color: #493a3a;
-    margin-left: 22px;
-    font-weight: 600;
-}
-
-nav a:hover {
-    color: #bd7187;
-}
-
-.hero {
-    min-height: 550px;
-    background:
-    linear-gradient(#0005, #0005),
-    url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=85');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    padding: 60px 10%;
-    color: white;
-}
-
-.hero-content {
-    max-width: 600px;
-}
-
-.hero h1 {
-    font-size: 55px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 19px;
-    margin-bottom: 30px;
-}
-
-.btn {
-    display: inline-block;
-    background: #bd7187;
-    color: white;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 25px;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.btn:hover {
-    background: #99556b;
-}
-
-section {
-    padding: 75px 8%;
-}
-
-.titulo {
-    text-align: center;
-    font-size: 34px;
-    color: #bd7187;
-    margin-bottom: 15px;
-}
-
-.subtitulo {
-    text-align: center;
-    margin-bottom: 40px;
-    color: #777;
-}
-
-.servicios {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
-}
-
-.card {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 18px #00000012;
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-}
-
-.card img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-}
-
-.card-info {
-    padding: 20px;
-}
-
-.card h3 {
-    color: #bd7187;
-    margin-bottom: 10px;
-}
-
-.precio {
-    font-weight: bold;
-    color: #a45d73;
-    margin-top: 12px;
-}
-
-.nosotros {
-    background: #f9e9ed;
-    text-align: center;
-}
-
-.nosotros p {
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.8;
-}
-
-.galeria {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-}
-
-.galeria img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    border-radius: 12px;
-}
-
-.reservas {
-    background: #f9e9ed;
-}
-
-.formulario {
-    max-width: 600px;
-    margin: auto;
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px #00000012;
-}
-
-.formulario input,
-.formulario select,
-.formulario textarea {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #e4c9d1;
-    border-radius: 8px;
-    outline-color: #bd7187;
-}
-
-.formulario button {
-    width: 100%;
-    margin-top: 10px;
-}
-
-footer {
-    background: #493a3a;
-    color: white;
-    padding: 30px;
-    text-align: center;
-}
-
-.whatsapp {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    background: #25d366;
-    color: white;
-    padding: 15px 20px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    z-index: 200;
-}
-
-@media(max-width: 750px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
-
-    nav a {
-        margin: 0;
-        font-size: 13px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    section {
-        padding: 50px 6%;
-    }
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#fffaf8;color:#493a3a}
+header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:bold;color:#bd7187}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#493a3a;font-size:14px;font-weight:bold}
+nav a:hover{color:#bd7187}
+.hero{min-height:480px;background:linear-gradient(#0005,#0006),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;padding:60px 9%;color:white}
+.hero div{max-width:580px}
+.hero h1{font-size:50px;margin-bottom:18px}
+.hero p{font-size:18px;line-height:1.7;margin-bottom:25px}
+.btn{background:#bd7187;color:white;border:0;padding:13px 22px;border-radius:25px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
+.btn:hover{background:#98566c}
+section{padding:65px 8%}
+.title{text-align:center;color:#bd7187;font-size:32px;margin-bottom:12px}
+.subtitle{text-align:center;color:#888;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;padding:23px;border-radius:15px;box-shadow:0 4px 18px #00000012}
+.card h3{color:#bd7187;margin-bottom:12px}
+.card p{line-height:1.6}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:15px}
+.price{color:#a45d73;font-weight:bold;margin-top:10px}
+.pink{background:#f9e9ed}
+.form{max-width:650px;margin:auto;background:white;padding:28px;border-radius:15px;box-shadow:0 4px 18px #0001}
+input,select,textarea{width:100%;padding:13px;margin:9px 0;border:1px solid #e6ccd4;border-radius:8px;outline-color:#bd7187}
+label{font-weight:bold;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.stat{background:#f9e9ed;padding:22px;border-radius:14px;text-align:center}
+.stat strong{display:block;font-size:28px;color:#bd7187;margin:8px}
+#preview{width:100%;max-height:350px;object-fit:contain;border-radius:12px;margin-top:15px}
+#chatbox{height:250px;overflow-y:auto;background:#fff5f7;border-radius:10px;padding:15px;margin-bottom:12px}
+.msg{padding:10px;margin:8px 0;border-radius:10px;max-width:90%;line-height:1.5}
+.bot{background:#f4dce4}
+.user{background:#ead5dc;margin-left:auto}
+footer{background:#493a3a;color:white;text-align:center;padding:30px}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25d366;color:white;text-decoration:none;padding:14px 18px;border-radius:30px;z-index:20}
+.small{font-size:12px;color:#888;margin-top:10px}
+.result{padding:14px;background:#f9e9ed;border-radius:10px;margin-top:15px}
+@media(max-width:700px){
+header{justify-content:center}
+nav{justify-content:center}
+.hero h1{font-size:37px}
+section{padding:45px 5%}
 }
 </style>
 </head>
@@ -253,219 +57,451 @@ footer {
 <body>
 
 <header>
-    <div class="logo">🌸 BELLA STUDIO</div>
-
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#galeria">Galería</a>
-        <a href="#reservas">Reservas</a>
-        <a href="#contacto">Contacto</a>
-    </nav>
+ <div class="logo">🌸 BELLA STUDIO</div>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#probador">Probador IA</a>
+  <a href="#reservas">Reservar</a>
+  <a href="#mibelleza">Mi belleza</a>
+  <a href="#recompensas">Premios</a>
+  <a href="#asistente">Asistente</a>
+ </nav>
 </header>
 
 <section class="hero" id="inicio">
-    <div class="hero-content">
-        <h1>Tu belleza, nuestra pasión</h1>
-        <p>
-            En BELLA STUDIO cuidamos cada detalle para
-            resaltar tu belleza. Disfruta de nuestros
-            servicios profesionales.
-        </p>
-        <a href="#reservas" class="btn">Reservar una cita</a>
-    </div>
-</section>
-
-<section class="nosotros" id="nosotros">
-    <h2 class="titulo">Sobre Nosotros</h2>
-    <p>
-        Somos BELLA STUDIO, un salón de belleza dedicado
-        al cuidado personal y la belleza. Ofrecemos
-        servicios profesionales en peluquería, manicure,
-        pedicure, maquillaje y tratamientos capilares.
-        Nuestro objetivo es brindarte una experiencia
-        especial en cada visita.
-    </p>
+ <div>
+  <h1>Tu belleza, nuestra pasión</h1>
+  <p>Descubre tu estilo, reserva tus citas y disfruta de una experiencia de belleza personalizada en BELLA STUDIO.</p>
+  <a href="#reservas" class="btn">Reservar ahora</a>
+  <a href="#probador" class="btn">Probar estilos</a>
+ </div>
 </section>
 
 <section id="servicios">
-    <h2 class="titulo">Nuestros Servicios</h2>
-    <p class="subtitulo">Descubre todos nuestros tratamientos de belleza</p>
+ <h2 class="title">Nuestros servicios</h2>
+ <p class="subtitle">Encuentra el servicio perfecto para ti</p>
 
-    <div class="servicios">
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80">
-            <div class="card-info">
-                <h3>Corte de cabello</h3>
-                <p>Cortes modernos y personalizados.</p>
-                <p class="precio">Desde S/ 25.00</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80">
-            <div class="card-info">
-                <h3>Tinte y coloración</h3>
-                <p>Renueva tu estilo con nuevos colores.</p>
-                <p class="precio">Desde S/ 80.00</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80">
-            <div class="card-info">
-                <h3>Manicure</h3>
-                <p>Diseños y cuidado de uñas.</p>
-                <p class="precio">Desde S/ 30.00</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80">
-            <div class="card-info">
-                <h3>Maquillaje</h3>
-                <p>Maquillaje para ocasiones especiales.</p>
-                <p class="precio">Desde S/ 60.00</p>
-            </div>
-        </div>
-
-    </div>
+ <div class="grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80">
+   <h3>Corte de cabello</h3>
+   <p>Cortes modernos y personalizados.</p>
+   <p class="price">Desde S/ 25</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80">
+   <h3>Tintes y coloración</h3>
+   <p>Renueva tu imagen con nuevos colores.</p>
+   <p class="price">Desde S/ 80</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80">
+   <h3>Manicure</h3>
+   <p>Cuidado y diseños para tus uñas.</p>
+   <p class="price">Desde S/ 30</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80">
+   <h3>Maquillaje</h3>
+   <p>Maquillaje para ocasiones especiales.</p>
+   <p class="price">Desde S/ 60</p>
+  </div>
+ </div>
 </section>
 
-<section id="galeria">
-    <h2 class="titulo">Nuestra Galería</h2>
-    <p class="subtitulo">Conoce nuestros trabajos</p>
+<!-- PROBADOR VIRTUAL -->
 
-    <div class="galeria">
-        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80">
-        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80">
-        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80">
-        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80">
-    </div>
+<section class="pink" id="probador">
+ <h2 class="title">✨ Probador virtual de belleza</h2>
+ <p class="subtitle">Explora estilos antes de visitar nuestro salón</p>
+
+ <div class="form">
+  <label>Sube una fotografía tuya</label>
+  <input type="file" id="foto" accept="image/*">
+
+  <img id="preview" alt="Vista previa de tu fotografía" hidden>
+
+  <label>Selecciona un estilo</label>
+  <select id="estilo">
+   <option value="">Selecciona un estilo</option>
+   <option>Cabello largo con ondas</option>
+   <option>Cabello corto moderno</option>
+   <option>Bob clásico</option>
+   <option>Capas largas</option>
+   <option>Cabello liso</option>
+   <option>Color castaño</option>
+   <option>Color cobrizo</option>
+   <option>Mechas balayage</option>
+  </select>
+
+  <button class="btn" onclick="probarEstilo()">Consultar estilo</button>
+  <div id="resultadoIA" class="result" hidden></div>
+
+  <p class="small">Esta versión permite visualizar tu foto y consultar recomendaciones de estilos. La transformación fotográfica real con IA requiere integrar un servicio externo.</p>
+ </div>
 </section>
 
-<section class="reservas" id="reservas">
-    <h2 class="titulo">Reserva tu Cita</h2>
-    <p class="subtitulo">Agenda tu próxima visita a BELLA STUDIO</p>
+<!-- RESERVAS -->
 
-    <form class="formulario" id="formReserva">
+<section id="reservas">
+ <h2 class="title">📅 Reserva inteligente</h2>
+ <p class="subtitle">Elige tu servicio, fecha y horario</p>
 
-        <input type="text" id="nombre"
-        placeholder="Nombre completo" required>
+ <form class="form" id="formReserva">
+  <label>Nombre completo</label>
+  <input id="nombre" required placeholder="Tu nombre">
 
-        <input type="tel" id="telefono"
-        placeholder="Número de celular" required>
+  <label>Celular</label>
+  <input id="celular" required maxlength="9" placeholder="999999999">
 
-        <select id="servicio" required>
-            <option value="">Selecciona un servicio</option>
-            <option>Corte de cabello</option>
-            <option>Tinte y coloración</option>
-            <option>Manicure</option>
-            <option>Pedicure</option>
-            <option>Maquillaje</option>
-        </select>
+  <label>Servicio</label>
+  <select id="servicio" required>
+   <option value="">Seleccionar servicio</option>
+   <option>Corte de cabello</option>
+   <option>Tinte y coloración</option>
+   <option>Manicure</option>
+   <option>Pedicure</option>
+   <option>Maquillaje</option>
+  </select>
 
-        <input type="date" id="fecha" required>
+  <label>Fecha</label>
+  <input type="date" id="fecha" required>
 
-        <select id="hora" required>
-            <option value="">Selecciona una hora</option>
-            <option>09:00 AM</option>
-            <option>10:00 AM</option>
-            <option>11:00 AM</option>
-            <option>12:00 PM</option>
-            <option>02:00 PM</option>
-            <option>03:00 PM</option>
-            <option>04:00 PM</option>
-            <option>05:00 PM</option>
-        </select>
+  <label>Horario</label>
+  <select id="hora" required>
+   <option value="">Seleccionar horario</option>
+   <option>09:00</option>
+   <option>10:00</option>
+   <option>11:00</option>
+   <option>12:00</option>
+   <option>14:00</option>
+   <option>15:00</option>
+   <option>16:00</option>
+   <option>17:00</option>
+  </select>
 
-        <textarea id="mensaje"
-        placeholder="Mensaje adicional (opcional)"
-        rows="4"></textarea>
+  <label>Observaciones</label>
+  <textarea id="observacion" rows="3" placeholder="¿Deseas indicarnos algo?"></textarea>
 
-        <button type="submit" class="btn">
-            Reservar por WhatsApp
-        </button>
+  <button class="btn" type="submit">Confirmar reserva</button>
+  <div id="mensajeReserva" class="result" hidden></div>
+  <p class="small">Demostración local: los horarios se guardan solamente en este navegador. La confirmación real necesita el servidor del salón.</p>
+ </form>
+</section>
 
-    </form>
+<!-- HISTORIAL -->
+
+<section class="pink" id="mibelleza">
+ <h2 class="title">💗 Mi historial de belleza</h2>
+ <p class="subtitle">Consulta las citas registradas en este dispositivo</p>
+
+ <div class="form">
+  <label>Celular registrado</label>
+  <input id="buscarCelular" maxlength="9" placeholder="Ingresa tu celular">
+  <button class="btn" onclick="buscarHistorial()">Consultar historial</button>
+  <div id="historial" class="result">Aquí aparecerán tus citas.</div>
+ </div>
+</section>
+
+<!-- RECOMPENSAS -->
+
+<section id="recompensas">
+ <h2 class="title">🎁 Club Bella Rewards</h2>
+ <p class="subtitle">Cada visita puede acercarte a una nueva recompensa</p>
+
+ <div class="grid">
+  <div class="stat">
+   <h3>🌸 Puntos</h3>
+   <strong id="puntos">0</strong>
+   <p>Tu saldo de puntos</p>
+  </div>
+  <div class="stat">
+   <h3>👑 Nivel</h3>
+   <strong id="nivel">Bronce</strong>
+   <p>Tu categoría actual</p>
+  </div>
+  <div class="stat">
+   <h3>🎀 Beneficio</h3>
+   <strong id="beneficio">5%</strong>
+   <p>Beneficio de bienvenida</p>
+  </div>
+ </div>
+
+ <div class="form" style="margin-top:25px">
+  <h3>Mis recompensas</h3>
+  <p id="descripcionPremio">Acumula puntos visitando nuestro salón.</p>
+  <p class="small">Los puntos de esta demostración se asignan al registrar una reserva local, no representan compras pagadas.</p>
+ </div>
+</section>
+
+<!-- ASISTENTE -->
+
+<section class="pink" id="asistente">
+ <h2 class="title">🤖 Asistente Bella</h2>
+ <p class="subtitle">Estoy aquí para ayudarte</p>
+
+ <div class="form">
+  <div id="chatbox">
+   <div class="msg bot">¡Hola! Soy Bella, tu asistente virtual. 🌸 ¿Qué deseas consultar?</div>
+  </div>
+  <input id="pregunta" placeholder="Escribe tu consulta...">
+  <button class="btn" onclick="enviarMensaje()">Enviar mensaje</button>
+  <p class="small">Este asistente utiliza respuestas predeterminadas. Para IA conversacional real necesita un backend y un servicio de inteligencia artificial.</p>
+ </div>
 </section>
 
 <section id="contacto">
-    <h2 class="titulo">Contáctanos</h2>
-    <p class="subtitulo">
-        Estamos aquí para atenderte.
-    </p>
-
-    <div style="text-align:center;line-height:2">
-        <p>📍 Huánuco, Perú</p>
-        <p>📱 Atención mediante WhatsApp</p>
-        <p>🌸 BELLA STUDIO - Salón de Belleza</p>
-    </div>
+ <h2 class="title">Contáctanos</h2>
+ <p class="subtitle">BELLA STUDIO - Huánuco, Perú</p>
+ <div style="text-align:center;line-height:2">
+  <p>📍 Huánuco, Perú</p>
+  <p>🌸 Tu belleza, nuestra pasión</p>
+ </div>
 </section>
 
 <footer>
-    <h3>BELLA STUDIO 🌸</h3>
-    <p>Tu belleza, nuestra pasión.</p>
-    <p>© 2026 BELLA STUDIO - Todos los derechos reservados.</p>
+ <h3>BELLA STUDIO 🌸</h3>
+ <p>Una experiencia de belleza diferente.</p>
+ <p>© 2026 BELLA STUDIO</p>
 </footer>
 
-<a class="whatsapp"
-href="https://wa.me/51999999999"
-target="_blank">
-    WhatsApp
-</a>
+<a class="whatsapp" href="https://wa.me/51999999999" target="_blank">WhatsApp</a>
 
 <script>
-// Configurar fecha mínima: hoy
-const fechaInput = document.getElementById("fecha");
-const hoy = new Date();
-const fechaLocal = new Date(
-    hoy.getTime() - hoy.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
 
-fechaInput.min = fechaLocal;
+// ALMACENAMIENTO DE DEMOSTRACIÓN
+const obtener = (clave, defecto) => {
+ try {
+  return JSON.parse(localStorage.getItem(clave)) ?? defecto;
+ } catch {
+  return defecto;
+ }
+};
 
-// Formulario de reservas
-document.getElementById("formReserva")
-.addEventListener("submit", function(e) {
+const guardar = (clave, valor) => {
+ localStorage.setItem(clave, JSON.stringify(valor));
+};
 
-    e.preventDefault();
+// FOTO DEL PROBADOR
+document.getElementById("foto").addEventListener("change",function(){
+ const archivo=this.files[0];
+ if(!archivo) return;
 
-    const nombre = document.getElementById("nombre").value.trim();
-    const telefono = document.getElementById("telefono").value.trim();
-    const servicio = document.getElementById("servicio").value;
-    const fecha = fechaInput.value;
-    const hora = document.getElementById("hora").value;
-    const mensaje = document.getElementById("mensaje").value.trim();
+ if(!archivo.type.startsWith("image/")){
+  alert("Selecciona una imagen válida.");
+  this.value="";
+  return;
+ }
 
-    if (!nombre || !telefono || !servicio || !fecha || !hora) {
-        alert("Completa todos los campos obligatorios.");
-        return;
-    }
+ if(archivo.size>5*1024*1024){
+  alert("La imagen no debe superar 5 MB.");
+  this.value="";
+  return;
+ }
 
-    if (!/^[0-9]{9}$/.test(telefono)) {
-        alert("Ingresa un celular válido de 9 dígitos.");
-        return;
-    }
-
-    const numeroWhatsApp = "51999999999";
-
-    const texto =
-        "Hola, deseo reservar una cita en BELLA STUDIO.%0A%0A" +
-        "Nombre: " + encodeURIComponent(nombre) + "%0A" +
-        "Celular: " + encodeURIComponent(telefono) + "%0A" +
-        "Servicio: " + encodeURIComponent(servicio) + "%0A" +
-        "Fecha: " + encodeURIComponent(fecha) + "%0A" +
-        "Hora: " + encodeURIComponent(hora) + "%0A" +
-        "Mensaje: " + encodeURIComponent(mensaje);
-
-    window.open(
-        "https://wa.me/" + numeroWhatsApp + "?text=" + texto,
-        "_blank"
-    );
+ const lector=new FileReader();
+ lector.onload=e=>{
+  const img=document.getElementById("preview");
+  img.src=e.target.result;
+  img.hidden=false;
+ };
+ lector.readAsDataURL(archivo);
 });
+
+function probarEstilo(){
+ const estilo=document.getElementById("estilo").value;
+ const foto=document.getElementById("foto").files[0];
+ const resultado=document.getElementById("resultadoIA");
+
+ if(!foto || !estilo){
+  alert("Sube una fotografía y selecciona un estilo.");
+  return;
+ }
+
+ resultado.hidden=false;
+ resultado.innerHTML=`
+  <h3>✨ Tu estilo seleccionado</h3>
+  <p>Has elegido: <b>${estilo}</b></p>
+  <p>Nuestro equipo puede orientarte sobre este estilo y ayudarte a decidir si es adecuado para el resultado que buscas.</p>
+  <p>La transformación visual de la fotografía requiere conectar un servicio de IA.</p>
+ `;
+}
+
+// FECHA MÍNIMA
+const fecha=document.getElementById("fecha");
+const hoy=new Date();
+fecha.min=new Date(hoy.getTime()-hoy.getTimezoneOffset()*60000)
+ .toISOString().split("T")[0];
+
+// RESERVAS LOCALES
+document.getElementById("formReserva").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const nombre=document.getElementById("nombre").value.trim();
+ const celular=document.getElementById("celular").value.trim();
+ const servicio=document.getElementById("servicio").value;
+ const dia=fecha.value;
+ const hora=document.getElementById("hora").value;
+ const observacion=document.getElementById("observacion").value.trim();
+
+ if(!/^[0-9]{9}$/.test(celular)){
+  alert("Ingresa un celular peruano de 9 dígitos.");
+  return;
+ }
+
+ if(dia<fecha.min){
+  alert("Selecciona una fecha válida.");
+  return;
+ }
+
+ const reservas=obtener("bella_reservas",[]);
+
+ const ocupada=reservas.some(r=>
+  r.fecha===dia && r.hora===hora && r.estado!=="Cancelada"
+ );
+
+ if(ocupada){
+  alert("Este horario ya está ocupado en este navegador. Selecciona otro.");
+  return;
+ }
+
+ const reserva={
+  id:Date.now(),
+  nombre,celular,servicio,
+  fecha:dia,hora,observacion,
+  estado:"Pendiente"
+ };
+
+ reservas.push(reserva);
+ guardar("bella_reservas",reservas);
+
+ // PUNTOS DE DEMOSTRACIÓN
+ const puntos=obtener("bella_puntos",{});
+ puntos[celular]=(puntos[celular]||0)+10;
+ guardar("bella_puntos",puntos);
+
+ actualizarPremios(celular);
+
+ const mensaje=document.getElementById("mensajeReserva");
+ mensaje.hidden=false;
+ mensaje.innerHTML=`
+  <h3>🌸 Solicitud registrada</h3>
+  <p>Nombre: ${escapar(nombre)}</p>
+  <p>Servicio: ${escapar(servicio)}</p>
+  <p>Fecha: ${escapar(dia)}</p>
+  <p>Hora: ${escapar(hora)}</p>
+  <p>Estado: Pendiente</p>
+  <p>Has acumulado 10 puntos de demostración.</p>
+ `;
+
+});
+
+// ESCAPAR TEXTO
+function escapar(texto){
+ const div=document.createElement("div");
+ div.textContent=texto;
+ return div.innerHTML;
+}
+
+// HISTORIAL
+function buscarHistorial(){
+ const celular=document.getElementById("buscarCelular").value.trim();
+ const historial=document.getElementById("historial");
+
+ if(!/^[0-9]{9}$/.test(celular)){
+  alert("Ingresa un celular válido.");
+  return;
+ }
+
+ const reservas=obtener("bella_reservas",[])
+ .filter(r=>r.celular===celular);
+
+ const puntos=obtener("bella_puntos",{});
+
+ if(reservas.length===0){
+  historial.textContent="No se encontraron citas registradas.";
+  return;
+ }
+
+ historial.innerHTML=`
+  <h3>Historial de citas</h3>
+  <p>Reservas registradas: ${reservas.length}</p>
+  <p>Puntos acumulados: ${puntos[celular]||0}</p>
+  ${reservas.map(r=>`
+   <div class="card" style="margin-top:10px">
+    <b>${escapar(r.servicio)}</b>
+    <p>Fecha: ${escapar(r.fecha)}</p>
+    <p>Hora: ${escapar(r.hora)}</p>
+    <p>Estado: ${escapar(r.estado)}</p>
+   </div>
+  `).join("")}
+ `;
+ actualizarPremios(celular);
+}
+
+// RECOMPENSAS
+function actualizarPremios(celular){
+ const puntos=obtener("bella_puntos",{});
+ const total=puntos[celular]||0;
+
+ let nivel="Bronce",beneficio="5%";
+
+ if(total>=100){nivel="Oro";beneficio="15%";}
+ else if(total>=50){nivel="Plata";beneficio="10%";}
+
+ document.getElementById("puntos").textContent=total;
+ document.getElementById("nivel").textContent=nivel;
+ document.getElementById("beneficio").textContent=beneficio;
+
+ document.getElementById("descripcionPremio").textContent=
+  total>=100?"¡Nivel Oro! Consulta tus beneficios en el salón.":
+  total>=50?"¡Nivel Plata! Sigue acumulando puntos.":
+  "Acumula puntos y descubre nuevas recompensas.";
+}
+
+// ASISTENTE VIRTUAL
+function enviarMensaje(){
+ const input=document.getElementById("pregunta");
+ const texto=input.value.trim();
+ if(!texto)return;
+
+ const chat=document.getElementById("chatbox");
+
+ const mensaje=document.createElement("div");
+ mensaje.className="msg user";
+ mensaje.textContent=texto;
+ chat.appendChild(mensaje);
+
+ const q=texto.toLowerCase();
+ let respuesta="Gracias por escribirnos. Puedes consultar nuestros servicios o reservar una cita.";
+
+ if(q.includes("precio")||q.includes("costo")){
+  respuesta="Nuestros precios de ejemplo: corte S/25, tinte S/80, manicure S/30 y maquillaje S/60.";
+ }
+ else if(q.includes("horario")||q.includes("hora")){
+  respuesta="En esta demostración tenemos horarios de 09:00 a 17:00. Consulta la disponibilidad al reservar.";
+ }
+ else if(q.includes("reserva")||q.includes("cita")){
+  respuesta="Puedes reservar desde la sección Reservar. Selecciona tu servicio, fecha y horario.";
+ }
+ else if(q.includes("direccion")||q.includes("ubicacion")){
+  respuesta="Estamos en Huánuco, Perú. Contáctanos para conocer nuestra dirección exacta.";
+ }
+ else if(q.includes("hola")){
+  respuesta="¡Hola! 🌸 Bienvenida a BELLA STUDIO. ¿Deseas conocer nuestros servicios o reservar una cita?";
+ }
+
+ const contestacion=document.createElement("div");
+ contestacion.className="msg bot";
+ contestacion.textContent=respuesta;
+ chat.appendChild(contestacion);
+
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+
+// CARGAR PUNTOS DE DEMOSTRACIÓN
 </script>
 
 </body>
